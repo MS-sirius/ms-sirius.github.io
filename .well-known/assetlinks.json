@@ -1,0 +1,15 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mssirius.radio",
+      "sha256_cert_fingerprints": [
+        "C0:02:11:98:1D:55:BF:91:0A:23:36:7A:02:CB:30:25:D0:BB:5F:10:F1:A5:7A:EB:55:22:7E:DA:9B:AE:D8:90",
+        "9A:DB:BD:59:E3:B1:BD:1E:83:B5:BD:43:77:91:90:C8:80:4E:56:C2:79:EC:AE:02:AE:2F:AC:EF:71:33:ED:1A",
+        "67:C2:7E:B2:18:33:C5:70:99:D7:CE:9E:F8:AB:10:98:12:1D:6C:B9:7A:1B:6A:E2:B9:F3:12:B9:94:08:87:41",
+        "B8:CE:03:93:3B:F4:0B:2E:42:EA:82:8D:34:40:2C:B0:F5:92:F4:28:81:B5:1E:9F:79:87:1D:A9:B6:B6:A7:BF"
+      ]
+    }
+  }
+]

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MS Radyo</title>
+<meta property="og:title" content="MS Radyo ile dinle">
+<meta property="og:description" content="Paylaşılan radyoyu MS Radyo uygulamasında aç.">
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #17171a; --muted: #6b6b73; --accent: #e5484d; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111113; --fg: #f2f2f4; --muted: #a0a0a8; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { width: 100%; max-width: 360px; padding: 32px 16px; text-align: center; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  p { color: var(--muted); margin: 0 0 24px; }
+  a.btn { display: block; padding: 14px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; margin-top: 12px; }
+  .primary { background: var(--accent); color: #fff; }
+  .secondary { border: 1px solid var(--muted); color: var(--fg); }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>MS Radyo</h1>
+  <p id="msg">Paylaşılan radyoyu dinlemek için MS Radyo uygulamasını kullan.</p>
+  <a id="open" class="btn primary" href="#" hidden>MS Radyo'da aç</a>
+  <a id="store" class="btn secondary" href="https://play.google.com/store/apps/details?id=com.mssirius.radio">Google Play'den indir</a>
+</main>
+<script>
+  (function () {
+    var STORE = 'https://play.google.com/store/apps/details?id=com.mssirius.radio';
+    var id = new URLSearchParams(location.search).get('s') || '';
+    if (!/^[0-9a-f-]{36}$/i.test(id) || !/Android/i.test(navigator.userAgent)) return;
+    // Uygulama kuruluysa bu bağlantıyla açılır; kurulu değilse Play Store'a gider.
+    var intent = 'intent://ms-sirius.github.io/radyo/?s=' + id +
+      '#Intent;scheme=https;package=com.mssirius.radio;S.browser_fallback_url=' + encodeURIComponent(STORE) + ';end';
+    var open = document.getElementById('open');
+    open.href = intent;
+    open.hidden = false;
+    location.replace(intent);
+  })();
+</script>
+</body>
+</html>
